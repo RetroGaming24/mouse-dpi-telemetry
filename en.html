@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse DPI Telemetry - measure your mouse's real DPI</title>
+<meta name="description" content="Measure the physical DPI of any mouse (USB, wireless or generic) with Raw Input. No install, free, for Windows 10/11.">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+  :root{
+    --bg:#101014; --panel:#1e1e24; --panel2:#15151a; --border:#363640;
+    --accent:#ff6a00; --cyan:#00beff; --ok:#3ddc84; --warn:#ffc400;
+    --text:#e9e9ee; --dim:#888894;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* header */
+  header{background:var(--panel2);border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .logo{font-weight:700;letter-spacing:2px;font-size:15px}
+  .logo b{color:var(--accent)}
+  .ver{font-family:Consolas,monospace;font-size:12px;color:var(--dim)}
+  .nav a{margin-left:18px;font-size:13px;color:var(--dim)}
+  .nav a:hover{color:var(--text);text-decoration:none}
+  .lang{border:1px solid var(--border);padding:3px 9px;border-radius:3px;color:var(--cyan) !important}
+
+  /* hero */
+  .hero{padding:56px 0 40px;text-align:center}
+  h1{font-size:38px;letter-spacing:1px;line-height:1.2}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--dim);margin-top:12px;font-size:17px}
+  .btn{display:inline-block;margin-top:26px;background:linear-gradient(180deg,#2a2a33,#1e1e24);
+       border:1px solid var(--accent);color:var(--text);padding:14px 34px;border-radius:4px;
+       font-weight:700;letter-spacing:1px;font-size:15px;cursor:pointer;transition:.15s}
+  .btn:hover{background:#2a2a33;box-shadow:0 0 18px rgba(255,106,0,.35);text-decoration:none}
+  .btn small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:4px;letter-spacing:0}
+  .tags{margin-top:18px;font-family:Consolas,monospace;font-size:12px;color:var(--dim)}
+  .tags i{color:var(--ok);font-style:normal}
+
+  /* screenshot */
+  .shot{margin:34px auto 0;max-width:860px;border:1px solid var(--border);border-radius:6px;overflow:hidden;
+        box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .shot img{width:100%;display:block}
+
+  /* sections */
+  section{padding:44px 0}
+  h2{font-size:14px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:18px}
+  .card h3{font-size:14px;margin-bottom:6px}
+  .card p{color:var(--dim);font-size:14px}
+  .num{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+  .num b{font-family:Consolas,monospace;color:var(--accent);font-size:18px;min-width:34px}
+  .num p{color:var(--dim);font-size:15px}
+  .num p strong{color:var(--text)}
+
+  /* warning */
+  .warn{background:#221a00;border:1px solid var(--warn);border-radius:5px;padding:18px 20px}
+  .warn h3{color:var(--warn);font-size:14px;letter-spacing:1px;margin-bottom:8px}
+  .warn p{font-size:14px;color:var(--text);margin-bottom:6px}
+  .warn code{background:#000;padding:2px 6px;border-radius:3px;font-family:Consolas,monospace;color:var(--cyan)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left}
+  th{color:var(--dim);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  td:first-child{color:var(--dim);width:190px}
+
+  footer{border-top:1px solid var(--border);background:var(--panel2);padding:26px 0;margin-top:20px}
+  footer p{color:var(--dim);font-size:13px;text-align:center}
+  footer .ver{display:block;margin-top:6px;font-family:Consolas,monospace}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">MOUSE <b>DPI</b> TELEMETRY</div>
+    <div class="nav">
+      <a href="#download">Download</a>
+      <a href="#howto">How to use</a>
+      <a href="#faq">Warnings</a>
+      <a class="lang" href="index.html" title="Ver en espanol">ES</a>
+      <span class="ver">v1.2.0 #12 &middot; 2026-12-19</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero" id="download">
+    <h1>Measure your mouse's <span>real DPI</span></h1>
+    <p class="sub">Reads the raw sensor data (Raw Input) and calculates the physical DPI of any mouse:
+       USB, wireless or generic. No brand required.</p>
+
+    <a class="btn" href="MouseDPI-Telemetry-v1.2.0.zip" download>
+      DOWNLOAD FREE
+      <small>MouseDPI-Telemetry-v1.2.0.zip &middot; 226 KB &middot; Windows 10/11</small>
+    </a>
+
+    <div class="tags">
+      <i>&#10003;</i> no install &nbsp;&nbsp;
+      <i>&#10003;</i> works offline &nbsp;&nbsp;
+      <i>&#10003;</i> any mouse &nbsp;&nbsp;
+      <i>&#10003;</i> SHA256 signed
+    </div>
+
+    <div class="shot"><img src="captura.png" alt="Mouse DPI Telemetry screenshot"></div>
+  </div>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 style="color:var(--cyan)">Physical DPI, not a guess</h3>
+        <p>Uses the raw counts the mouse sends over WM_INPUT and divides them by the real distance
+           you moved it. No software estimation.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--accent)">Any mouse</h3>
+        <p>No brand or VID/PID filter: works with generic, branded, USB and wireless mice.
+           It also detects synthetic (injected) input.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--ok)">History &amp; CSV</h3>
+        <p>Every measurement is stored in the app history and in <b>MouseDpiLog.csv</b>
+           with date, DPI, counts, distance and device.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--warn)">Live graph</h3>
+        <p>Real-time movement curve in MSI Afterburner style, with the average of the last
+           5 measurements, min and max.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto">
+    <h2>How to use it</h2>
+    <div class="num"><b>01</b><p>Pick the <strong>reference distance</strong>: dropdown from 5 to 50 cm or the +/- buttons. Default is 10 cm.</p></div>
+    <div class="num"><b>02</b><p>Leave the mouse <strong>still for 2 seconds</strong>: the app arms and waits for your move.</p></div>
+    <div class="num"><b>03</b><p><strong>Drag</strong> the mouse in a straight line for 2-3 seconds; a long diagonal works too.</p></div>
+    <div class="num"><b>04</b><p><strong>Let go and keep it still</strong>: it calculates the DPI, shows it big and saves it automatically.</p></div>
+    <div class="num"><b>05</b><p>Repeat as many times as you want. The <strong>INSTRUCTIONS</strong> button (top) opens the full guide.</p></div>
+  </section>
+
+  <section id="faq">
+    <h2>Important warnings</h2>
+
+    <div class="warn">
+      <h3>WINDOWS SHOWS "WINDOWS PROTECTED YOUR PC"</h3>
+      <p>This is normal: the program comes from a publisher without a commercial authority
+         certificate, so SmartScreen does not know the signature.</p>
+      <p>To run it: <code>More info</code> &rarr; <code>Run anyway</code>.</p>
+      <p style="color:var(--dim)">The .exe <b>is</b> digitally signed (SHA256 + DigiCert timestamp),
+         publisher <b>CN=Mouse DPI Telemetry</b>.</p>
+    </div>
+
+    <div style="height:18px"></div>
+
+    <table>
+      <tr><th>Item</th><th>Details</th></tr>
+      <tr><td>Version</td><td>v1.2.0 &middot; build 12 &middot; 2026-12-19</td></tr>
+      <tr><td>Requirements</td><td>Windows 10 / 11 (32 or 64-bit) and .NET Framework 4.x (already included in Windows)</td></tr>
+      <tr><td>Install</td><td>None: unzip and run. No registry writes, no internet access.</td></tr>
+      <tr><td>Size</td><td>251 KB (exe) &middot; 226 KB (zip)</td></tr>
+      <tr><td>Signature</td><td>Authenticode SHA256 + DigiCert timestamp, valid until 2029</td></tr>
+      <tr><td>License</td><td>Free to use</td></tr>
+      <tr><td>Source / issues</td><td><a href="https://github.com/RetroGaming24/mouse-dpi-telemetry">github.com/RetroGaming24/mouse-dpi-telemetry</a></td></tr>
+      <tr><td>Contact</td><td>(add your support e-mail or link here)</td></tr>
+    </table>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Mouse DPI Telemetry &mdash; Raw Input DPI meter. Collects no data and sends nothing to the internet.</p>
+    <span class="ver">v1.2.0 #12 &middot; 2026-12-19 &middot; SHA256 signed build &middot; <a href="index.html">Espa&ntilde;ol</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
