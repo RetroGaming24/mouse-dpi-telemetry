@@ -1,3 +1,6 @@
 # Boton "Sponsor" / "Apoyar" del repositorio (GitHub lee este archivo automaticamente).
-# Plataformas soportadas: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
-ko_fi: RetroGaming24
+# Documentacion: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+# Ko-fi no funciona en Venezuela (pago via Stripe/PayPal), por eso se usa un enlace
+# personalizado a la seccion de donaciones de la web (USDT TRC-20).
+custom:
+  - https://retrogaming24.github.io/mouse-dpi-telemetry/#apoyar
