@@ -88,6 +88,18 @@
   .donate .btn-don:hover{background:#2fbb8a;box-shadow:0 0 18px rgba(38,161,123,.45)}
   .donate .note{font-size:12px;color:var(--dim);margin:14px auto 0;max-width:560px}
   .donate .note b{color:var(--warn)}
+
+  /* gated download */
+  .gate .gate-txt{color:var(--dim);font-size:15px;max-width:620px;margin:0 auto 14px}
+  .gate .gate-txt b{color:var(--text)}
+  .gate ol{max-width:560px;margin:0 auto 18px;padding-left:22px;text-align:left}
+  .gate ol li{color:var(--dim);font-size:14px;margin-bottom:8px}
+  .gate ol li b{color:var(--text)}
+  .gate .qr{background:#fff;padding:12px;display:inline-block;border-radius:8px;line-height:0}
+  .gate .qr img{width:190px;height:190px;display:block}
+  .gate .estado{min-height:22px;font-size:14px;color:var(--cyan);margin-top:12px}
+  .gate .estado.ok{color:var(--ok)}
+  .gate .estado.err{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -108,14 +120,14 @@
 
 <div class="wrap">
 
-  <div class="hero" id="download">
+  <div class="hero">
     <h1>Measure your mouse's <span>real DPI</span></h1>
     <p class="sub">Reads the raw sensor data (Raw Input) and calculates the physical DPI of any mouse:
        USB, wireless or generic. No brand required.</p>
 
-    <a class="btn" href="MouseDPI-Telemetry-v1.2.0.zip" download>
-      DOWNLOAD FREE
-      <small>MouseDPI-Telemetry-v1.2.0.zip &middot; 226 KB &middot; Windows 10/11</small>
+    <a class="btn" href="#download">
+      DOWNLOAD (1 USDT donation)
+      <small>Requires a minimum donation of 1 USDT &middot; Windows 10/11</small>
     </a>
 
     <div class="tags">
@@ -127,6 +139,34 @@
 
     <div class="shot"><img src="captura.png" alt="Mouse DPI Telemetry screenshot"></div>
   </div>
+
+  <section id="download">
+    <h2>Download the app</h2>
+    <div class="donate gate">
+      <p class="gate-txt">Downloading requires a <b>minimum donation of 1 USDT</b>
+         (TRC-20 network). Two steps:</p>
+      <ol>
+        <li><b>Send 1 USDT (or more)</b> to the address below. Scan the QR or copy the address.</li>
+        <li>Press <b>VERIFY DONATION</b>: your browser checks the payment on the Tron
+            network and unlocks the download.</li>
+      </ol>
+
+      <div class="qr"><img src="donaciones-usdt-qr.png" alt="QR with the USDT TRC-20 address"></div>
+      <div class="addr">TNHLzqp58DCvtWZCkZPzcnViGReT95kgGq</div>
+      <button class="btn-don" type="button" onclick="copiarDir(this)">&#10003; Copy address</button>
+
+      <div id="gate-btns" style="margin-top:16px">
+        <button class="btn" type="button" onclick="verificar()">VERIFY DONATION</button>
+      </div>
+      <p id="gate-estado" class="estado"></p>
+
+      <p class="note">
+        <b>Warning:</b> only <b>USDT on the TRC-20 (Tron) network</b>. Any other network or
+        token (ERC-20, BEP-20, BTC) is <b>lost</b>. The check takes about 30 seconds to
+        appear on the network.
+      </p>
+    </div>
+  </section>
 
   <section>
     <h2>What it does</h2>
@@ -166,8 +206,8 @@
   <section id="support">
     <h2>Support the project</h2>
     <div class="donate">
-      <p>Mouse DPI Telemetry is <b>free and ad-free</b>. If it helped you, you can support the
-         project with a <b>USDT</b> donation: it helps pay for the website, the code-signing
+      <p>Mouse DPI Telemetry is <b>open and ad-free</b>. The download costs a
+         <b>minimum donation of 1 USDT</b> and helps pay for the website, the code-signing
          certificate and future releases.</p>
 
       <div class="qr"><img src="donaciones-usdt-qr.png" alt="QR with the USDT TRC-20 address"></div>
@@ -203,7 +243,7 @@
       <tr><td>Install</td><td>None: unzip and run. No registry writes, no internet access.</td></tr>
       <tr><td>Size</td><td>251 KB (exe) &middot; 226 KB (zip)</td></tr>
       <tr><td>Signature</td><td>Authenticode SHA256 + DigiCert timestamp, valid until 2029</td></tr>
-      <tr><td>License</td><td>Free to use</td></tr>
+      <tr><td>License</td><td>Free to use (download requires a 1 USDT minimum donation)</td></tr>
       <tr><td>Source / issues</td><td><a href="https://github.com/RetroGaming24/mouse-dpi-telemetry">github.com/RetroGaming24/mouse-dpi-telemetry</a></td></tr>
       <tr><td>Contact</td><td>(add your support e-mail or link here)</td></tr>
     </table>
@@ -219,9 +259,14 @@
 </footer>
 
 <script>
+var DIR_PAGO = "TNHLzqp58DCvtWZCkZPzcnViGReT95kgGq";
+var CONTRATO_USDT = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
+var MINIMO_RAW = 1000000;                 /* 1 USDT = 10^6 units */
+var ARCHIVO = "dl/asset-9f2c41d7.zip";
+
 function copiarDir(btn){
-  var el = document.getElementById('dirusdt');
-  var txt = el.textContent.trim();
+  var txt = DIR_PAGO;
+  var el = document.querySelector('.addr') || btn;
   function ok(){ btn.innerHTML = '&#10003; Copied'; setTimeout(function(){ btn.innerHTML = '&#10003; Copy address'; }, 1800); }
   if (navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(ok, function(){ fallback(el, ok); });
@@ -233,6 +278,46 @@ function fallback(el, ok){
   try { document.execCommand('copy'); ok(); } catch(e){}
   s.removeAllRanges();
 }
+
+function desbloqueado(){ try { return localStorage.getItem("mdpi_ok") === "1"; } catch(e){ return false; } }
+
+function pintarDescarga(){
+  var caja = document.getElementById("gate-btns");
+  if (caja) caja.innerHTML = '<a class="btn" href="' + ARCHIVO + '" download>DOWNLOAD UNLOCKED<small>Mouse DPI Telemetry v1.2.0 &middot; 226 KB</small></a>';
+  var st = document.getElementById("gate-estado");
+  if (st){ st.textContent = "Donation verified. Thanks for supporting the project."; st.className = "estado ok"; }
+  var hb = document.querySelector(".hero .btn");
+  if (hb){ hb.setAttribute("href", ARCHIVO); hb.setAttribute("download", "");
+           hb.innerHTML = 'DOWNLOAD READY<small>donation verified &middot; Windows 10/11</small>'; }
+}
+
+function verificar(){
+  var st = document.getElementById("gate-estado");
+  if (st){ st.textContent = "Checking your donation on the Tron network..."; st.className = "estado"; }
+  fetch("https://api.trongrid.io/v1/accounts/" + DIR_PAGO + "/transactions/trc20?only_to=true&limit=25",
+        { headers: { "accept": "application/json" } })
+    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(j){
+      var pagos = (j.data || []).filter(function(t){
+        return t && t.type === "Transfer" && t.token_info &&
+               t.token_info.address === CONTRATO_USDT &&
+               t.to === DIR_PAGO && Number(t.value) >= MINIMO_RAW;
+      });
+      if (pagos.length){
+        try { localStorage.setItem("mdpi_ok", "1"); } catch(e){}
+        pintarDescarga();
+      } else {
+        st.textContent = "Your 1 USDT donation is not visible yet. If you just sent it, wait about 30 seconds and press again.";
+        st.className = "estado err";
+      }
+    })
+    .catch(function(e){
+      st.textContent = "Could not reach the Tron network (" + e.message + "). Try again in a few minutes.";
+      st.className = "estado err";
+    });
+}
+
+if (desbloqueado()) pintarDescarga();
 </script>
 
 </body>
